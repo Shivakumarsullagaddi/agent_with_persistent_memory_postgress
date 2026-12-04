@@ -42,3 +42,6 @@ Instead of Cloud SQL, I implemented it locally using **PostgreSQL** (and it can 
 ### user states
 <img width="933" height="265" alt="image" src="https://github.com/user-attachments/assets/b5aa961c-857b-4c9d-a477-38b3a4238c8f" />
 
+# Cafe Concierge: ADK Agent with PostgreSQL Persistent Memory
+
+📘 **[End-to-End Local Setup Guide](docs/SETUP.md)**: install, run locally, and switch to PostgreSQL-backed persistent memory.
