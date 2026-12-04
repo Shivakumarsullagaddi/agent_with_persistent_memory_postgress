@@ -34,7 +34,7 @@ Instead of Cloud SQL, I implemented it locally using **PostgreSQL** (and it can 
 <img width="913" height="553" alt="image" src="https://github.com/user-attachments/assets/938ceb04-b455-4d2a-891f-a05fcf6ab255" />
 
 
-## PostgreSQL 
+## PostgreSQL (no need to worry adk handels the table)
 ### sessions
 <img width="1170" height="246" alt="image" src="https://github.com/user-attachments/assets/6ce7365c-5beb-4ce5-8a0a-1c79c0184d5d" />
 
