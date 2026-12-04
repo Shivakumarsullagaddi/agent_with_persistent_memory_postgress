@@ -54,6 +54,93 @@ def get_menu() -> dict:
     """
     return CAFE_MENU
 
+def place_order(tool_context: ToolContext, items: list[str]) -> dict:
+    """Places an order for the specified menu items.
+
+    Use this tool when the customer confirms they want to order something.
+
+    Args:
+        tool_context: Provided automatically by ADK.
+        items: A list of menu item names the customer wants to order.
+    """
+    valid_items = []
+    invalid_items = []
+    total = 0.0
+
+    for item in items:
+        item_lower = item.lower()
+        if item_lower in CAFE_MENU:
+            valid_items.append(item_lower)
+            total += CAFE_MENU[item_lower]["price"]
+        else:
+            invalid_items.append(item)
+
+    if not valid_items:
+        return {"error": f"None of these items are on our menu: {invalid_items}"}
+
+    order = {"items": valid_items, "total": round(total, 2)}
+    tool_context.state["current_order"] = order
+
+    result = {"order": order}
+    if invalid_items:
+        result["warning"] = f"These items are not on our menu: {invalid_items}"
+    return result
+
+
+def get_order_summary(tool_context: ToolContext) -> dict:
+    """Returns the current order summary for this session.
+
+    Use this tool when the customer asks about their current order,
+    wants to review what they ordered, or asks for the total.
+
+    Args:
+        tool_context: Provided automatically by ADK.
+    """
+    order = tool_context.state.get("current_order")
+    if order:
+        return {"order": order}
+    return {"message": "No order has been placed yet in this session."}
+
+
+def set_dietary_preference(tool_context: ToolContext, preference: str) -> dict:
+    """Saves a dietary preference that persists across all conversations.
+
+    Use this tool when the customer mentions a dietary restriction or
+    preference (e.g., "I'm vegan", "I'm lactose intolerant","I have a nut allergy").
+
+    Args:
+        tool_context: Provided automatically by ADK.
+        preference: The dietary preference to save (e.g., "vegan",
+            "lactose intolerant", "nut allergy").
+    """
+    existing = tool_context.state.get("user:dietary_preferences", [])
+    if not isinstance(existing, list):
+        existing = []
+
+    preference_lower = preference.lower().strip()
+    if preference_lower not in existing:
+        existing.append(preference_lower)
+
+    tool_context.state["user:dietary_preferences"] = existing
+    return {
+        "saved": preference_lower,
+        "all_preferences": existing,
+    }
+
+
+def get_dietary_preferences(tool_context: ToolContext) -> dict:
+    """Retrieves the customer's saved dietary preferences.
+
+    Use this tool when you need to check the customer's dietary
+    restrictions before making recommendations.
+
+    Args:
+        tool_context: Provided automatically by ADK.
+    """
+    preferences = tool_context.state.get("user:dietary_preferences", [])
+    if preferences:
+        return {"preferences": preferences}
+    return {"message": "No dietary preferences saved yet."}
 
 root_agent = LlmAgent(
     name="cafe_concierge",
@@ -65,8 +152,23 @@ Your job:
 - Take coffee and food orders.
 - Remember and respect dietary preferences.
 
-Be conversational, warm, and concise. If a customer mentions a dietary
-restriction, acknowledge it and suggest suitable options from the menu.
+The customer's saved dietary preferences are: {user:dietary_preferences?}
+
+IMPORTANT RULES:
+- When a customer mentions a dietary restriction, ALWAYS save it using the
+  set_dietary_preference tool before doing anything else.
+- Before recommending items, check the customer's dietary preferences. If they
+  have preferences saved, only recommend items compatible with those
+  restrictions. Check the menu item tags to determine compatibility.
+- When placing an order, confirm the items and total with the customer.
+
+Be conversational, warm, and concise.
 """,
-    tools=[get_menu],
+    tools=[
+        get_menu,
+        place_order,
+        get_order_summary,
+        set_dietary_preference,
+        get_dietary_preferences,
+    ],
 )
