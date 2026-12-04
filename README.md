@@ -9,7 +9,7 @@ Instead of Cloud SQL, I implemented it locally using **PostgreSQL** (and it can 
 - **Development:** Use `InMemorySessionService` (ephemeral session memory).
 - **Production:** Use `DatabaseSessionService` (PostgreSQL, MySQL, or SQLite).
 
-# Without Persistent Memory (ephemeral)
+# Agent Without Persistent Memory (ephemeral)
 ### InMemory , memory is wiped out if server restarts
 
 ## Session A 
@@ -20,7 +20,9 @@ Instead of Cloud SQL, I implemented it locally using **PostgreSQL** (and it can 
 
 <img width="1292" height="343" alt="image" src="https://github.com/user-attachments/assets/690c5cd7-e435-4920-ad9d-eb662f4cf795" />
 
-# Persistent Memory - DatabaseSessionService (PostgreSQL) : everything stays on the disk even after server restarts
+# Agent with Persistent Memory
+
+### DatabaseSessionService (PostgreSQL) : everything stays on the disk even after server restarts
 ### we can control memory shared across the session (e.g., by user_id using the user: prefix) or session based
 
 ## Session A 
@@ -42,6 +44,3 @@ Instead of Cloud SQL, I implemented it locally using **PostgreSQL** (and it can 
 ### user states
 <img width="933" height="265" alt="image" src="https://github.com/user-attachments/assets/b5aa961c-857b-4c9d-a477-38b3a4238c8f" />
 
-# Cafe Concierge: ADK Agent with PostgreSQL Persistent Memory
-
-📘 **[End-to-End Local Setup Guide](docs/SETUP.md)**: install, run locally, and switch to PostgreSQL-backed persistent memory.
