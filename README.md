@@ -3,6 +3,8 @@
 This project is based on the Google Codelab: [Building Persistent AI Agents with ADK and CloudSQL](https://codelabs.developers.google.com/persistent-adk-cloudsql).  
 Instead of Cloud SQL, I implemented it locally using **PostgreSQL** (and it can also be paired with **local models**).
 
+📘 **[End-to-End Local Setup Guide](docs/SETUP.md)**: install, run locally, and switch to PostgreSQL-backed persistent memory.
+
 ### When to Use Persistent Memory (Based on Business Use Case)
 - **Development:** Use `InMemorySessionService` (ephemeral session memory).
 - **Production:** Use `DatabaseSessionService` (PostgreSQL, MySQL, or SQLite).
